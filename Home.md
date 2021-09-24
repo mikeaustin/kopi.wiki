@@ -24,7 +24,7 @@ No keywords? How do you even write "if" conditions, or "switch" or write "for" l
 
 In many functional languages, such as Haskell, there variable re-assignment. You can't just set a variable to another value, or update a dictionary and have other code pointing to it read new values from it. There has been a movement in JavaScript, and in other non-functional languages to avoid mutation. Mutability makes reasoning about and debugging code more difficult, and sometimes makes testing impossible or very difficult. How do you actually change values then? Simple - you use recursion. Or, you use co-routines (described later) to store values that can be updated and read.
 
-### First examples
+## First examples
 
 Let's start off by showing how being async can simplify you code:
 
