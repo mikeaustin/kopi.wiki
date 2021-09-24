@@ -20,7 +20,11 @@ Wait, what? How can everything be async and not be a complete mess? Simple - it'
 
 No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards.
 
-### Examples
+### No mutation
+
+In many functional languages, such as Haskell, there variable re-assignment. You can't just set a variable to another value, or update a dictionary and have other code pointing to it read new values from it. There has been a movement in JavaScript, and in other non-functional languages to avoid mutation. Mutability makes reasoning about and debugging code more difficult, and sometimes makes testing impossible or very difficult. How do you actually change values then? Simple - you use recursion. Or, you use co-routines (described later) to store values that can be updated and read.
+
+### First examples
 
 Let's start off by showing how being async can simplify you code:
 
@@ -77,7 +81,7 @@ Now the co-routine recursively calls itself after squaring its message (the argu
 
 What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun stuff!
 
-## Some examples
+## More examples
 
 Ok, enough with the async stuff. What are some other things that Kopi can do? Well, I'm glad you asked! Here's a few examples:
 
