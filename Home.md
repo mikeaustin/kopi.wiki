@@ -103,7 +103,7 @@ Now on to a more formal description of the language.
     [1, 2, 3]       Array
     'x  '(+ 1)      ASTNode
 
-##### Pattern matching
+##### Patterns
 
 Pattern matching and destructuring allows you to bind values to variables. You can use it to do simple assignment, or extract values from complex, recursive data.
 
