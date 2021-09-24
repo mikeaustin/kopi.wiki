@@ -71,6 +71,10 @@ This prints only even numbers. Functions have predicates/guards that can allow f
 
     print $ 1..5 | map n @ even n => n * n
 
+This prints 1.00, 2.00, and so on - showing method calling shorthand syntax (an astnode is a function):
+
+    print $ 1..5 | map '(toFixed 2)   shorthand for   map x => (x | toFixed 2)
+
 This prints (1, "a"), (2, "b"), and so on – iterating over each collection in a tuple in parallel:
 
     print $ 1..5, "a".."z" | map (n, c) => n, c
@@ -89,6 +93,15 @@ This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. 
 
 Now on to a more formal description of the language.
 
+##### Leterals
+
+    1  2  3         Number (integer, floating point coming soon)
+    "hi"  "x"       String
+    true  false     Boolean
+    1..5. "a".."b"  Range
+    1, "x", ()      Tuple
+    [1, 2, 3]       Array
+    'x  '(+ 1)      ASTNode
 
 ##### Pattern matching
 
