@@ -107,4 +107,9 @@ Pattern matching and destructuring allows you to bind values to variables. You c
 
 A function is simply an abstraction, a delayed computation. You pass it values, and you get value(s) back. Kopi data structures are immutable, but some functions are 'impure', such as 'random', 'print', and as you saw, generators, since they can return a different value for each call.
 
-    f = (x) => x + 1       # a function that adds one to its argument
+    f = x => x + 1       # a function that adds one to its argument
+    g = x => y => x + y  # a curried function, useful for building up functionality
+    f 5                  # function application
+    g 1 2                # curried function application, same as ((g 1) 2)
+    f = (x, y) => x + y  # destructure a tuple, which looks very much like a function in JavaScript
+    f (1, 2)             # parenthesis around tuples is not required, but sometimes makes it clearer
