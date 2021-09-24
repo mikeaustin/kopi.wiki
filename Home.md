@@ -26,7 +26,7 @@ In many functional languages, such as Haskell, there variable re-assignment. You
 
 ## First examples
 
-### What is your name?
+### The basics
 
 Let's start off by showing how being async can simplify you code:
 
