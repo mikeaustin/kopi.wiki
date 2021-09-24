@@ -93,7 +93,7 @@ This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. 
 
 Now on to a more formal description of the language.
 
-##### Leterals
+##### Literals
 
     1  2  3         Number (integer, floating point coming soon)
     "hi"  "x"       String
