@@ -12,9 +12,15 @@
 
 Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
 
+### 100% async
+
 Wait, what? How can everything be async and not be a complete mess? Simple - it's async, but coordinated entirely by promises, values that wait to be resolved. Think of a train track with multiple trains on the same track. They can move independently between each other, front to back, but they are all bound to the same path. They can't crash into each other or jump over each other to change positions. This allows you to do things like fetch data or prompt for input, while still having the feel of a synchronous flow.
 
+### No keywords
+
 No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards.
+
+### Examples
 
 Let's start off by showing how being async can simplify you code:
 
