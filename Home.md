@@ -115,22 +115,22 @@ Now on to a more formal description of the language.
 
 Pattern matching and destructuring allows you to bind values to variables. You can use it to do simple assignment, or extract values from complex, recursive data.
 
-    a = 1                  # assign a value
-    a, b = 1, 2            # assign multiple values
-    a, b = b, a            # swap values
-    a, (b, c) = 1, (2, 3)  # assign recursively
+    a = 1                  Assign a value
+    a, b = 1, 2            Assign multiple values
+    a, b = b, a            Swap values
+    a, (b, c) = 1, (2, 3)  Assign recursively
 
-    a, b => a + b          # function parameters are patterns
-    1, 2 => "Five"         # 1, 2 is a tuple literal number pattern, useful with 'match'
-    "set", value => ...    # patterns allow you to match on some elements, while binding other
+    a, b => a + b          Function parameters are patterns
+    1, 2 => "Five"         1, 2 is a tuple literal number pattern, useful with 'match'
+    "set", value => ...    Patterns allow you to match on some elements, while binding other
 
 ##### Functions
 
 A function is simply an abstraction, a delayed computation. You pass it values, and you get value(s) back. Kopi data structures are immutable, but some functions are 'impure', such as 'random', 'print', and as you saw, generators, since they can return a different value for each call.
 
-    f = x => x + 1       # a function that adds one to its argument
-    g = x => y => x + y  # a curried function, useful for building up functionality
-    f 5                  # function application
-    g 1 2                # curried function application, same as ((g 1) 2)
-    f = (x, y) => x + y  # destructure a tuple, which looks very much like a function in JavaScript
-    f (1, 2)             # parenthesis around tuples is not required, but sometimes makes it clearer
+    f = x => x + 1       A function that adds one to its argument
+    g = x => y => x + y  A curried function, useful for building up functionality
+    f 5                  Function application
+    g 1 2                Curried function application, same as ((g 1) 2)
+    f = (x, y) => x + y  Destructure a tuple, which looks very much like a function in JavaScript
+    f (1, 2)             Parenthesis around tuples is not required, but sometimes makes it clearer
