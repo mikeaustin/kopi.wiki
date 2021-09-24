@@ -45,11 +45,11 @@ Ok, asynchronous coding in what looks like synchronous code is nice, but how do 
     t = (sleep 5), (sleep 5)
     t
 
-Expressions in a tuple or an array are done concurrently. It's possible because Kopi data is immutable, so you don't need to worry about things colliding with other things. They each do their thing, and (eventually) resolve a value. If you enter the code above, you'll see "t" is a tuple of promises (they're not done sleeping). If you try to access a tuple with "t.0", for example, it will wait until that promise is resolved. Also, if you "print" a tuple, it waits for all promises to be resolved. In this case, it will wait 5 seconds (because tuple elements run concurrently) before displaying a tuple of (5, 5).
+Expressions in a tuple or an array are evaluated concurrently. That's possible because Kopi data is immutable, so you don't need to worry about things colliding with other things. They each do their thing, and (eventually) resolve a value. If you enter the code above, you'll see that "t" is a tuple of promises (they're not done sleeping). If you try to access a tuple with "t.0", for example, it will wait until that promise is resolved. Also, if you "print" a tuple, it waits for all promises to be resolved. In this case, it will wait 5 seconds (because tuple elements run concurrently) before displaying a tuple of (5, 5).
 
 ### Coroutines
 
-Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on CPU, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
+Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on CPU core, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
 
 Here's a boring little co-routine that receives a value, and returns its square (value multiplied by itself):
 
@@ -59,7 +59,7 @@ Here's a boring little co-routine that receives a value, and returns its square 
 
     print (send square 5)
 
-This will print '25'. Normally you'd just write a square function instead of this convoluted co-routine, but this shows a few things. When the coroutine starts, it first 'yield's and waits for a message from 'send'. After the first 'send' is called, there's nothing else for the co-routine to do. That's no fun - let's keep it alive:
+This will print '25'. Normally you'd just write a square function instead of this convoluted co-routine, but this shows a few things. When the coroutine starts, it first 'yield's and waits for a message from a 'send'. After the first 'send' is called, there's nothing else for the co-routine to do. That's no fun - let's keep it alive:
 
     square = spawn () => {
       loop => () => {
@@ -72,7 +72,7 @@ This will print '25'. Normally you'd just write a square function instead of thi
     print (send square 5)
     print (send square 10)
 
-Now the co-routine recursively calls itself after squaring its message (the argument to the function passed to yield). You'll see '25' and '100' printed as the result of running this code. You can do anything between yield and loop (), such as perform calculations, read a file, or download content from the internet. 'send' won't return until the function passed to yield has finished (resolved a promise). As you can see, coroutines allow you run code, repeatedly, in its own little world. By sending messages, you can interact with this world. In fact, it's one way to create "state" in an immutable (no re-assignment) language like Kopi. Let's take the example further:
+Now the co-routine recursively calls itself after squaring its message (the argument to the function passed to yield). You'll see '25' and '100' printed as the result of running this code. You can do anything between yield and loop (), such as perform calculations, read a file, or download content from the Internet. 'send' won't return until the function passed to yield has finished (resolved a promise). As you can see, coroutines allow you run code, repeatedly, in its own little world. By sending messages, you can interact with this world. In fact, it's one way to create "state" in an immutable (no re-assignment) language like Kopi. Let's take the example further:
 
     evens = spawn () => {
       loop => (x) => {
@@ -85,7 +85,7 @@ Now the co-routine recursively calls itself after squaring its message (the argu
     print (send square ())
     print (send square ())
 
-What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun stuff!
+What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that the concept of state emerges. Fun stuff!
 
 ## More examples
 
