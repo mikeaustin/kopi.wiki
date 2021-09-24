@@ -18,7 +18,7 @@ Wait, what? How can everything be async and not be a complete mess? Simple - it'
 
 ### No keywords
 
-No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards.
+No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards. Even 'let' is just a function, which immediately applies it's argument, which is a function. The function can have default arguments, so behaves like other languages' 'let' syntax, but again, it's just a function.
 
 ### No mutation
 
