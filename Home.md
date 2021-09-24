@@ -84,3 +84,16 @@ Another example of function predicates/guards:
     )
 
 This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. Comparison operators such as <=, and some math operators are not implemented yet so you'll likely encounter problems if you start writing your own code. In fact, that's probably what I should focus on implementing next.
+
+Now on to a more formal description of the language.
+
+Pattern matching and destructuring allows you to bind values to variables. You can use it to do simple assignment, or extract values from complex, recursive data.
+
+    a = 1                  # assign a value
+    a, b = 1, 2            # assign multiple values
+    a, b = b, a            # swap values
+    a, (b, c) = 1, (2, 3)  # assign recursively
+
+    a, b => a + b          # function parameters are patterns
+    1, 2 => "Five"         # 1, 2 is a tuple literal number pattern, useful with 'match'
+    "set", value => ...    # patterns allow you to match on some elements, while binding other
