@@ -1,8 +1,16 @@
 # Getting started with Kopi
 
-Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
+### Installing and running
+
+    git clone https://github.com/mikeaustin/kopi.git
+    cd kopi/packages/kopi
+    npm install
+    npm start test/basics.kopi (or any other file)
+    npm start (run the REPL)
 
 ### Chapter 1
+
+Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
 
 Wait, what? How can everything be async and not be a complete mess? Simple - it's async, but coordinated entirely by promises, values that wait to be resolved. Think of a train track with multiple trains on the same track. They can move independently between each other, front to back, but they are all bound to the same path. They can't crash into each other or jump over each other to change positions. This allows you to do things like fetching data or prompting for input, while still having the feel of a synchronous flow.
 
