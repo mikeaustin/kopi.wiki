@@ -1,6 +1,6 @@
 # Getting started with Kopi
 
-### Installing and running
+## Installing and running
 
     git clone https://github.com/mikeaustin/kopi.git
     cd kopi/packages/kopi
@@ -8,7 +8,7 @@
     npm start test/basics.kopi (or any other file)
     npm start (run the REPL)
 
-### Chapter 1
+## Chapter 1
 
 Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
 
@@ -71,7 +71,7 @@ Now the co-routine recursively calls itself after squaring its message (the argu
 
 What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun stuff!
 
-### Chapter 2
+## Chapter 2
 
 Ok, enough with the async stuff. What are some other things that Kopi can do? Well, I'm glad you asked! Here's a few examples:
 
@@ -97,11 +97,11 @@ Another example of function predicates/guards:
 
 This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. Comparison operators such as <=, and some math operators are not implemented yet so you'll likely encounter problems if you start writing your own code. In fact, that's probably what I should focus on implementing next.
 
-### Chapter 3
+## Chapter 3
 
 Now on to a more formal description of the language.
 
-##### Literals
+### Literals
 
     1  2  3         Number (integer, floating point coming soon)
     "hi"  "x"       String
@@ -111,7 +111,7 @@ Now on to a more formal description of the language.
     [1, 2, 3]       Array
     'x  '(+ 1)      ASTNode
 
-##### Patterns
+### Patterns
 
 Pattern matching and destructuring allows you to bind values to variables. You can use it to do simple assignment, or extract values from complex, recursive data.
 
@@ -124,7 +124,7 @@ Pattern matching and destructuring allows you to bind values to variables. You c
     1, 2 => "Five"         1, 2 is a tuple literal number pattern, useful with 'match'
     "set", value => ...    Patterns allow you to match on some elements, while binding other
 
-##### Functions
+### Functions
 
 A function is simply an abstraction, a delayed computation. You pass it values, and you get value(s) back. Kopi data structures are immutable, but some functions are 'impure', such as 'random', 'print', and as you saw, generators, since they can return a different value for each call.
 
