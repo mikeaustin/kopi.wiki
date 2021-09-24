@@ -8,9 +8,9 @@
 
 # Getting started with Kopi
 
-Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
+## Introduction
 
-## Chapter 1
+Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
 
 Wait, what? How can everything be async and not be a complete mess? Simple - it's async, but coordinated entirely by promises, values that wait to be resolved. Think of a train track with multiple trains on the same track. They can move independently between each other, front to back, but they are all bound to the same path. They can't crash into each other or jump over each other to change positions. This allows you to do things like fetch data or prompt for input, while still having the feel of a synchronous flow.
 
@@ -71,7 +71,7 @@ Now the co-routine recursively calls itself after squaring its message (the argu
 
 What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun stuff!
 
-## Chapter 2
+## Some examples
 
 Ok, enough with the async stuff. What are some other things that Kopi can do? Well, I'm glad you asked! Here's a few examples:
 
@@ -97,7 +97,7 @@ Another example of function predicates/guards:
 
 This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. Comparison operators such as <=, and some math operators are not implemented yet so you'll likely encounter problems if you start writing your own code. In fact, that's probably what I should focus on implementing next.
 
-## Chapter 3
+## Language basics
 
 Now on to a more formal description of the language.
 
