@@ -2,6 +2,8 @@
 
 Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
 
+### Chapter 1
+
 Wait, what? How can everything be async and not be a complete mess? Simple - it's async, but coordinated entirely by promises, values that wait to be resolved. Think of a train track with multiple trains on the same track. They can move independently between each other, front to back, but they are all bound to the same path. They can't crash into each other or jump over each other to change positions. This allows you to do things like fetching data or prompting for input, while still having the feel of a synchronous flow.
 
 No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards.
@@ -59,25 +61,26 @@ Now the co-routine recursively calls itself after squaring its message (the argu
     print (send square ())
     print (send square ())
 
-What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun!
+What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that concept of state emerges. Fun stuff!
 
+### Chapter 2
 
-Other stuff...
+Ok, enough with the async stuff. What are some other things that Kopi can do? Well, I'm glad you asked! Here's a few examples:
 
+This prints only even numbers. Functions have predicates/guards that can allow functions such as map to also filter:
 
+    print $ 1..5 | map n @ even n => n * n
 
-    print $ 1..10 | map n @ even n => n * n
+This prints (1, "a"), (2, "b"), and so on – iterating over each collection in a tuple in parallel:
 
-asdf
+    print $ 1..5, "a".."z" | map (n, c) => n, c
 
-    testGuard = n => match n (
-      n @ n + x == 1 => "Zero"
-      n @ n + x == 2 => "One"
+Another example of function predicates/guards:
+
+    print $ match 1 (
+      n @ n + 1 == 1 => "Zero"
+      n @ n + 1 == 2 => "One"
       _              => "Unknown"
     )
 
-
-
-## No keywords
-
-It's not actually that difficult. 'match', 'let', 
+This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. Comparison operators such as <=, and some math operators are not implemented yet so you'll likely encounter problems if you start writing your own code. In fact, that's probably what I should focus on implementing next.
