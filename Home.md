@@ -111,7 +111,7 @@ Another example of function predicates/guards:
       _              => "Unknown"
     )
 
-This prints 'One', since 1 + 1 == 2. Any expression can be used as a predicate. Comparison operators such as <=, and some math operators are not implemented yet so you'll likely encounter problems if you start writing your own code. In fact, that's probably what I should focus on implementing next.
+This prints 'One', since 1 + 1 == 2. Any expression that returns a boolean value can be used as a predicate.
 
 ## Language basics
 
