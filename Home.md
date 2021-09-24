@@ -26,7 +26,7 @@ In many functional languages, such as Haskell, there variable re-assignment. You
 
 ## First examples
 
-#### What is your name?
+### What is your name?
 
 Let's start off by showing how being async can simplify you code:
 
@@ -38,12 +38,16 @@ This will ask you for your name, then print "Hi, <your name>". Dead simple. It a
 
 Sleep returns it's argument, but only after it has slept (paused) for that amount of time in seconds. In this case, the first one waits 1 second, then returns 1. Then the argument to "+" is evaluated and it also sleeps for a second. Once that finishes, "+" can add the two values, resulting in "2".
 
+### Concurrency
+
 Ok, asynchronous coding in what looks like synchronous code is nice, but how do we make use of concurrency? Asynchronous is synonymous with concurrency (doing multiple, but not always parallel, things at a time). Again, simple - use a tuple or an array:
 
     t = (sleep 5), (sleep 5)
     t
 
 Expressions in a tuple or an array are done concurrently. It's possible because Kopi data is immutable, so you don't need to worry about things colliding with other things. They each do their thing, and (eventually) resolve a value. If you enter the code above, you'll see "t" is a tuple of promises (they're not done sleeping). If you try to access a tuple with "t.0", for example, it will wait until that promise is resolved. Also, if you "print" a tuple, it waits for all promises to be resolved. In this case, it will wait 5 seconds (because tuple elements run concurrently) before displaying a tuple of (5, 5).
+
+### Coroutines
 
 Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on CPU, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
 
