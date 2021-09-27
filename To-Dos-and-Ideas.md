@@ -1,3 +1,7 @@
+### Literal Immutable Map
+
+    dict = %{1: "One", 2: "Two"}
+
 ### String pattern
 
     "Hello, {name}." => ("greeting", name)
