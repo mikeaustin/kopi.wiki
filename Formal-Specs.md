@@ -1,5 +1,13 @@
 ## Features
 
+### Asynchronous
+
+Kopi is 100% asynchronous, which means that every expression is 'await'ed for its promise to resolve. This allows you to write code without having to think about 'await', Promise.all(), and using other async mechanisms. For example, this waits for user input from the console, then prints prints a message:
+
+    print $ "Hello, " ++ (input "What's your name?")
+
+Tuple and array elements are async *and* concurrent, meaning they are evaluated without blocking each other.
+
 ### Tuples
 
 A tuple represents a fixed size ordered list of homogeneous elements, separated by commas or newlines depending on the context. Tuple elements can be accessed by .<n> index syntax, or by .<name> syntax if the element is named. Multi-line tuples beginning with a "(" and a "newline" are separated by newlines, and are useful for passing multiple function as an argument. Tuple elements may be named, allowing for record-line syntax, but named elements must come after any non-named elements.
