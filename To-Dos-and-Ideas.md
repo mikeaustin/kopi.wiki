@@ -47,3 +47,7 @@
 ### Function precedence
 
 ### Coroutine blocking (value, promise) queue
+
+### Browser support
+
+### Node canvas support
