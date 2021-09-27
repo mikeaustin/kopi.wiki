@@ -25,6 +25,10 @@ The above code could be rewritten as the following, but it's much more difficult
       yield value => value * value
     }
 
+### Immutable
+
+There's no such thing as variable re-assignment in Kopi. If you introduce a variable with the same name, even in the same scope, it shadows the previous value. If you have some data, this means it's never going to change from beneath your feet. This makes reasoning about code so much easier, and makes testing simple. You can create state by either recursing (like most functional languages), or by creating a coroutine and sending set and get messages.
+
 ### Async
 
 Kopi is 100% asynchronous, which means that every expression is 'await'ed for its promise to resolve. This allows you to write code without having to think about 'await', Promise.all(), and using other async mechanisms. For example, this waits for user input from the console, then prints prints a message:
