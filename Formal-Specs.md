@@ -19,7 +19,7 @@ The above code could be rewritten as the following, but it's much more difficult
 
     extend String (caplitalize: (this) => () => ...)
 
-'yield' is also just a function, which takes a function of input => output. It waits for a message sent with 'send'.
+'yield' is also just a function, which takes a function of `input => output`. It waits for a message sent with 'send'.
 
     loop = (requests) => {
       yield value => value * value
