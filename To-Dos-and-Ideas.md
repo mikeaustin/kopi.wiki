@@ -55,3 +55,5 @@
 ### Browser support
 
 ### Node canvas support
+
+### JavaScript interop
