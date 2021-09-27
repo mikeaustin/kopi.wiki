@@ -1,3 +1,7 @@
+### Tuple field access
+
+    ("foo": 1, bar: 2).foo
+
 ### Literal Immutable Map
 
     dict = %{1: "One", 2: "Two"}
