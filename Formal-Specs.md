@@ -17,6 +17,10 @@ A tuple represents a fixed size ordered list of homogeneous elements, separated 
 
     1..5, "a".."z" | map (n, c) => n, c
 
+Tuple elements are evaluated concurrently, so that multiple 'sleep's or 'fetch'es can be done independently of each other. When a tuple element is accessed via indexing or pattern matching, it waits for the value to be resolved. You don't even need to think about 'await's or Promise.all().
+
+    a, b = (fetch "https://google.com"), (fetch "https://bing.com")
+
 ### Matching
 
 A core feature of Kopi is pattern matching functions, and the ability to pass them around to function like "match". "match" is not a keyword or special syntax - it's just a normal function that takes a value and a tuple of functions as arguments. Match iterates through each function and check's to see any of the parameters match the value, and then invokes and returns that function.
