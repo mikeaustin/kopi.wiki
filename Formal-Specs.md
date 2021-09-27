@@ -1,3 +1,5 @@
+## PEGjs Grammar
+
 Block
   = Newline* head:Statement? tail:(Newline+ Statement)* Newline*
 
@@ -106,8 +108,6 @@ AssignmentIdentifierPattern
 AssignmentFunctionPattern
   = ident:Identifier _ params:AssignmentPattern
 
-//
-
 Pattern
   = pattern:TuplePattern predicate:(_ "@" _ NoFunctionApplyExpression)?
 
@@ -119,7 +119,6 @@ PrimaryPattern
   = _ "(" pattern:Pattern ")"
   / NumericLiteralPattern
   / StringLiteralPattern
-  // / ConstructorPatern
   / BooleanPattern
   / IdentifierPattern
 
@@ -128,9 +127,6 @@ NumericLiteralPattern
 
 StringLiteralPattern
   = string:StringLiteral
-
-ConstructorPatern
-  = ident:Identifier _ pattern:PrimaryPattern
 
 BooleanPattern
   = value:("true" / "false")
