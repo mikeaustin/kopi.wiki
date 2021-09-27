@@ -1,3 +1,24 @@
+## Features
+
+### Tuples / Records
+
+A tuple represents a fixed size ordered list of homogeneous elements, separated by commas or newlines depending on the context. Tuple elements can be accessed by .<n> index syntax, or by .<name> syntax if the element is named. Multi-line tuples beginning with a "(" and a "newline" are separated by newlines, and are useful for passing multiple function as an argument. Tuple elements may be named, allowing for record-line syntax, but named elements must come after any non-named elements.
+
+    (1, y: 2).0 == 1
+    (x: 1, y: 2).0 == 1
+
+    a, b, c = 1, "foo", 1..5
+    x, y = (x: 1, y: 2)
+
+    (
+      greet: (who) => "Hello, " ++ who
+      wave: (who) => "Waves at " ++ who
+    )
+
+    1..5, "a".."z" | map (n, c) => n, c
+
+### Predicate functions
+
 ## PEGjs Grammar
 
 ```
