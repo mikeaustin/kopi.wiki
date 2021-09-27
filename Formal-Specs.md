@@ -26,7 +26,7 @@ A core feature of Kopi is pattern matching functions, and the ability to pass th
       "goto", line   => ...
     )
 
-You can also pass named functions as functions to "match", and achieve some interesting techniques. This will test the first function, 'f', and invoke and return it's results if it matches. It will then test the next anonymous function.
+You can also pass named functions as functions to "match", which affords some interesting techniques. This will test the first function, 'f', and invoke and return it's results if it matches. It will then test the next anonymous function.
 
     f = 0 => "Zero"
     g = n => match n (
