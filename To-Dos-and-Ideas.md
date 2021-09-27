@@ -41,3 +41,5 @@
 ### Infinite recursion
 
 ### Function precedence
+
+### Coroutine blocking (value, promise) queue
