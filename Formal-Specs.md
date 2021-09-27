@@ -1,5 +1,30 @@
 ## Features
 
+### No Keywords
+
+There are no keywords in Kopi - only functions and pattern matching. It's made possible by the power of predicate, curried functions and multi-line tuples. Here are a few examples:
+
+    match value (
+      0 => 1
+      n => n
+    )
+
+    extend String (
+      capitalize: (this) => () => ...
+    )
+
+The above code could be rewritten as the following, but it's much more difficult to read:
+
+    (match value) ((0 => 1), (n => n))
+
+    extend String (caplitalize: (this) => () => ...)
+
+'yield' is also just a function, which takes a function of input => output. It waits for a message sent with 'send'.
+
+    loop = (requests) => {
+      yield value => value * value
+    }
+
 ### Async
 
 Kopi is 100% asynchronous, which means that every expression is 'await'ed for its promise to resolve. This allows you to write code without having to think about 'await', Promise.all(), and using other async mechanisms. For example, this waits for user input from the console, then prints prints a message:
@@ -101,6 +126,11 @@ If you introduce a new scope, you can override or add methods to a type without 
     }
 
 ### Operator Overloading
+
+Writing vectorA.add(vectorB) in Java or JavaScript can make the code hard to read. Operator overloading simply means basic math operators are available for user data types.
+
+    vecA, vecB = (Vector 1, 2), (Vector 2, 3)
+    print (vecA + vecB | length | toFixed 3)
 
 ## PEGjs Grammar
 
