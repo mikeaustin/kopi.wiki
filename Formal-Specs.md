@@ -1,6 +1,6 @@
 ## Features
 
-### Asynchronous
+### Async
 
 Kopi is 100% asynchronous, which means that every expression is 'await'ed for its promise to resolve. This allows you to write code without having to think about 'await', Promise.all(), and using other async mechanisms. For example, this waits for user input from the console, then prints prints a message:
 
