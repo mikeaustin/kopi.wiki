@@ -8,7 +8,7 @@
 
 ### Record pattern
 
-    :html, :body = import "html.kopi"
+    html:, :body: = import "html.kopi"
 
 ### Or pattern
 
@@ -21,6 +21,8 @@
 ### User data types
 
     Person = Person (name: String, age: Int)
+
+    Person (name:, age:)  => "Point"
 
 ### Support for BigInt
 
