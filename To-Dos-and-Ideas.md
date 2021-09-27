@@ -10,6 +10,10 @@
 
     :html, :body = import "html.kopi"
 
+### Or pattern
+
+    1 | 2 | 3 => "In the range 1 to 3"
+
 ### Better array element parsing
 
     Currently need to () many elements
