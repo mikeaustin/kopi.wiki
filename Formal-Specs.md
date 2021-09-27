@@ -90,6 +90,8 @@ Since Kopi is running inside JavaScript, it does support OO polymorphism. Howeve
 
     print $ "Joe" | greet
 
+If you introduce a new scope, you can override or add methods to a type without conflict. After this block is executed, String's 'greet' will return to it's previous implementation.
+
     {
       extend String (
         greet: (this) => () => "Welcome, " ++ this ++ "."
