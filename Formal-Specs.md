@@ -68,6 +68,8 @@ You can also 'sleep' in a coroutine, or anywhere really, for a specified number 
 
 ## PEGjs Grammar
 
+This is the entire grammar for Kopi. There are no keywords or special syntax, so it's fairly simple.
+
 ```
 Block
   = Newline* head:Statement? tail:(Newline+ Statement)* Newline*
