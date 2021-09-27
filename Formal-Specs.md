@@ -82,7 +82,7 @@ You can also 'sleep' in a coroutine, or anywhere really, for a specified number 
 
 ### Extension Methods
 
-Since Kopi is running inside JavaScript, it does support OO polymorphism. However, methods are defined externally, and lexically scoped. Under the hood, there's simply a variable called 'methods', which contain a map of types and their methods. In this way, methods are simply functions that are polymorphic.
+Since Kopi is running inside JavaScript, it does support OO polymorphism. However, methods are defined externally and lexically scoped. Under the hood, there's simply a variable called 'methods', which contain a map of types and their methods. In this way, methods are simply functions that are polymorphic on the object argument.
 
     extend String (
       greet: (this) => () => "Hello, " ++ this ++ "."
@@ -90,6 +90,15 @@ Since Kopi is running inside JavaScript, it does support OO polymorphism. Howeve
 
     print $ "Joe" | greet
 
+    {
+      extend String (
+        greet: (this) => () => "Welcome, " ++ this ++ "."
+      )
+
+      print $ "Joe" | greet
+    }
+
+### Operator Overloading
 
 ## PEGjs Grammar
 
