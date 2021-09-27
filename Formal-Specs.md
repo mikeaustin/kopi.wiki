@@ -1,5 +1,6 @@
 ## PEGjs Grammar
 
+```
 Block
   = Newline* head:Statement? tail:(Newline+ Statement)* Newline*
 
@@ -161,3 +162,4 @@ Comment "comment"
 
 Newline "newline"
   = Comment? [\n\r]
+```
