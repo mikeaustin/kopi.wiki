@@ -41,6 +41,41 @@ You can also pass named functions as functions to "match", which affords some in
 
 ### Coroutines
 
+Coroutines allow you to execute code concurrently, which means some code could be waiting for input while other code could be doing something else. Waiting for input doesn't block other code. The simplest coroutine prints a message and loops forever.
+
+    coroutine = spawn () => {
+      loop = () => {
+        print "Hello"
+        loop ()
+      }
+      loop 1
+    }
+
+You can add state by simply calling loop recursively with an incremented value for example:
+
+    coroutine = spawn () => {
+      loop = (n) => {
+        print n
+        loop (n + 1)
+      }
+      loop 1
+    }
+
+Coroutines can also receive messages and return a value. 'yield' waits until it receives a message sent by a 'send' call, then multiplies the argument by it's own state 'n' value. Each time you send a message to it, you'll get larger and larger values.
+
+    coroutine = spawn () => {
+      loop = (n) => {
+        yield value => value * n
+        loop (n + 1)
+      }
+      loop 1
+    }
+
+    send coroutine 5  # 5
+    send coroutine 5  # 10
+
+You can also 'sleep' in a coroutine, or anywhere really, for a specified number of seconds.
+
 ## PEGjs Grammar
 
 ```
