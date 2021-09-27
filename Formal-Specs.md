@@ -6,7 +6,9 @@ Kopi is 100% asynchronous, which means that every expression is 'await'ed for it
 
     print $ "Hello, " ++ (input "What's your name?")
 
-Tuple and array elements are async *and* concurrent, meaning they are evaluated without blocking each other.
+    print $ fetch "https://google.com" | length
+
+Tuple and array elements are async *and* concurrent, meaning they are evaluated without blocking each other. They are discussed more below.
 
 ### Tuples
 
