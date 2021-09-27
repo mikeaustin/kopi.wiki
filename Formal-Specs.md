@@ -1,5 +1,3 @@
-# Formal Specs
-
 ## Features
 
 ### Tuples
