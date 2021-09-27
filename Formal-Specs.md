@@ -10,7 +10,7 @@ A tuple represents a fixed size ordered list of homogeneous elements, separated 
     a, b, c = 1, "foo", 1..5
     x, y = (x: 1, y: 2)
 
-    (
+    functions = (
       greet: (who) => "Hello, " ++ who
       wave: (who) => "Waves at " ++ who
     )
