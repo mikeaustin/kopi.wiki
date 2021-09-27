@@ -2,7 +2,7 @@
 
 ### No Keywords
 
-There are no keywords in Kopi - only functions and pattern matching. It's made possible by the power of predicate, curried functions and multi-line tuples. Here are a few examples:
+There are no keywords in Kopi - only functions and pattern matching. It's made possible by the power of predicate, curried functions and multi-line tuples with named elements. Here are a few examples:
 
     match value (
       0 => 1
