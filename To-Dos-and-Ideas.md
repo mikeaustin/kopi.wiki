@@ -10,6 +10,10 @@
 
     html:, :body: = import "html.kopi"
 
+### ASTNode pattern
+
+    'set, newValue => loop (newValue)
+
 ### Or pattern
 
     1 | 2 | 3 => "In the range 1 to 3"
