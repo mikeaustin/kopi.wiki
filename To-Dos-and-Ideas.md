@@ -32,6 +32,12 @@
 
     Person (name:, age:)  => "Hello, {name}."
 
+### Array indexing and slicing
+
 ### Support for BigInt
 
 ### Static typing
+
+### Infinite recursion
+
+### Function precedence
