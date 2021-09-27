@@ -1,6 +1,6 @@
 ## Features
 
-### Tuples / Records
+### Tuples
 
 A tuple represents a fixed size ordered list of homogeneous elements, separated by commas or newlines depending on the context. Tuple elements can be accessed by .<n> index syntax, or by .<name> syntax if the element is named. Multi-line tuples beginning with a "(" and a "newline" are separated by newlines, and are useful for passing multiple function as an argument. Tuple elements may be named, allowing for record-line syntax, but named elements must come after any non-named elements.
 
@@ -17,7 +17,16 @@ A tuple represents a fixed size ordered list of homogeneous elements, separated 
 
     1..5, "a".."z" | map (n, c) => n, c
 
-### Predicate functions
+### Matching
+
+A core feature of Kopi is pattern matching functions, and the ability to pass them around to function like "match". "match" is not a keyword or special syntax - it's just a normal function that takes a value and a tuple of functions as arguments. Match iterates through each function and check's to see any of the parameters match the value, and then invokes and returns that function.
+
+    match ("print", 5) (command, value) => (
+      "print", value => print value
+      "goto", line   => ...
+    )
+
+### Coroutines
 
 ## PEGjs Grammar
 
