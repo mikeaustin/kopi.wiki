@@ -1,6 +1,6 @@
 ### String pattern
 
-    "Hello, {name}" => ("greeting", name)
+    "Hello, {name}." => ("greeting", name)
 
 ### Range pattern
 
@@ -14,6 +14,10 @@
 
     1 | 2 | 3 => "In the range 1 to 3"
 
+### String interpolation
+
+    print "Hello, {name}."
+
 ### Better array element parsing
 
     Currently need to () many elements
@@ -22,7 +26,7 @@
 
     Person = Person (name: String, age: Int)
 
-    Person (name:, age:)  => "Point"
+    Person (name:, age:)  => "Hello, {name}."
 
 ### Support for BigInt
 
