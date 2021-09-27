@@ -80,6 +80,17 @@ Coroutines can also receive messages and return a value. 'yield' waits until it 
 
 You can also 'sleep' in a coroutine, or anywhere really, for a specified number of seconds.
 
+### Extension Methods
+
+Since Kopi is running inside JavaScript, it does support OO polymorphism. However, methods are defined externally, and lexically scoped. Under the hood, there's simply a variable called 'methods', which contain a map of types and their methods. In this way, methods are simply functions that are polymorphic.
+
+    extend String (
+      greet: (this) => () => "Hello, " ++ this ++ "."
+    )
+
+    print $ "Joe" | greet
+
+
 ## PEGjs Grammar
 
 This is the entire grammar for Kopi. There are no keywords or special syntax, so it's fairly simple.
