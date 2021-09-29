@@ -38,7 +38,7 @@
 
     Person = Person (name: String, age: Int)
 
-    Person (name:, age:)  => "Hello, {name}."
+    Person (:name:, :age)  => "Hello, {name}."
 
 ### Array indexing and slicing
 
