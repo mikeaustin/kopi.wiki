@@ -14,9 +14,9 @@
 
     1..18  => "child"
 
-### Record pattern
+### Record pattern (Partially implemented)
 
-    html:, :body: = import "html.kopi"
+    :html, :body = import "html.kopi"
 
 ### ASTNode pattern
 
