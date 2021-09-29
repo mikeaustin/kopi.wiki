@@ -52,6 +52,9 @@
 
 ### Coroutine blocking (value, promise) queue
 
+    Allow multiple coroutines to send a message to another, which may be blocked (working, sleeping).
+    When a coroutine sends, a queue of [promise, promise] is created, one to send message, one to reply.
+
 ### Browser support
 
 ### Node canvas support
