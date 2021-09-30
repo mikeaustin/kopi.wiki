@@ -1,28 +1,26 @@
-### Tuple field access
-
-    ("foo": 1, bar: 2).foo
-
 ### Literal Immutable Map
 
     dict = %{1: "One", 2: "Two"}
 
-### String pattern
+### Add more patterns
+
+#### String pattern
 
     "Hello, {name}." => ("greeting", name)
 
-### Range pattern
+#### Range pattern
 
     1..18  => "child"
 
-### Record pattern (Partially implemented)
+#### Record pattern (Partially implemented)
 
     :html, :body = import "html.kopi"
 
-### ASTNode pattern
+#### ASTNode pattern
 
     'set, newValue => loop (newValue)
 
-### Or pattern
+#### Or pattern
 
     1 | 2 | 3 => "In the range 1 to 3"
 
