@@ -1,3 +1,9 @@
+### User data types
+
+    Person = Person (name: String, age: Int)
+
+    Person (:name:, :age)  => "Hello, {name}."
+
 ### Literal Immutable Map
 
     dict = %{1: "One", 2: "Two"}
@@ -31,12 +37,6 @@
 ### Better array element parsing
 
     Currently need to () many elements
-
-### User data types
-
-    Person = Person (name: String, age: Int)
-
-    Person (:name:, :age)  => "Hello, {name}."
 
 ### Array indexing and slicing
 
