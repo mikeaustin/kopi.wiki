@@ -77,7 +77,7 @@ Tuple elements are evaluated concurrently, so that multiple 'sleep's or 'fetch'e
 
 A core feature of Kopi is pattern matching functions, and the ability to pass them around to function like "match". "match" is not a keyword or special syntax - it's just a normal function that takes a value and a tuple of functions as arguments. Match iterates through each function and check's to see any of the parameters match the value, and then invokes and returns that function.
 
-    match ("print", 5) (command, value) => (
+    match ("print", 5) (
       "print", value => print value
       "goto", line   => ...
     )
@@ -87,7 +87,7 @@ A core feature of Kopi is pattern matching functions, and the ability to pass th
       n => n * (factorial n - 1)
     )
 
-You can also pass named functions as functions to "match", which affords some interesting techniques. This will test the first function, 'f', and invoke and return it's results if it matches. It will then test the next anonymous function.
+You can also pass named functions as functions to "match", which affords some interesting techniques. This will test the first function, 'f', and invoke and return its results if it matches. It will then test the next, anonymous function.
 
     f = 0 => "Zero"
     g = n => match n (
@@ -107,7 +107,7 @@ Coroutines allow you to execute code concurrently, which means some code could b
       loop 1
     }
 
-Coroutines can also receive messages and return a value. 'yield' waits until it receives a message sent by a 'send' call, then multiplies the argument by it's own state 'n' value. Each time you send a message to it, you'll get larger and larger values.
+Coroutines can also receive messages and return a value. 'yield' waits until it receives a message sent by a 'send' call, then multiplies the argument by its own state 'n' value. Each time you send a message to it, you'll get larger and larger values.
 
     coroutine = spawn () => {
       loop = (n) => {
@@ -132,7 +132,7 @@ Since Kopi is running inside JavaScript, it does support OO polymorphism. Howeve
 
     print $ "Joe" | greet
 
-If you introduce a new scope, you can override or add methods to a type without conflict. After this block is executed, String's 'greet' will return to it's previous implementation.
+If you introduce a new scope, you can override or add methods to a type without conflict. After this block is executed, String's 'greet' will return to its previous implementation.
 
     {
       extend String (
