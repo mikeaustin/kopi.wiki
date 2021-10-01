@@ -49,7 +49,7 @@ Expressions in a tuple or an array are evaluated concurrently. That's possible b
 
 ### Coroutines
 
-Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on CPU core, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
+Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on one CPU core, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
 
 Here's a boring little co-routine that receives a value, and returns its square (value multiplied by itself):
 
@@ -85,7 +85,7 @@ Now the co-routine recursively calls itself after squaring its message (the argu
     print (send square ())
     print (send square ())
 
-What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that the concept of state emerges. Fun stuff!
+What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that the concept of state emerges. Fun stuff! Take a look at Erlang for similar functionality.
 
 ## More examples
 
@@ -97,7 +97,7 @@ This prints only even numbers. Functions have predicates/guards that can allow f
 
 This prints 1.00, 2.00, and so on - showing method calling shorthand syntax (an astnode is a function):
 
-    print $ 1..5 | map '(toFixed 2)   shorthand for   map x => (x | toFixed 2)
+    print $ 1..5 | map '(toFixed 2)   _shorthand for_   map x => (x | toFixed 2)
 
 This prints (1, "a"), (2, "b"), and so on – iterating over each collection in a tuple in parallel:
 
@@ -124,6 +124,7 @@ Now on to a more formal description of the language.
     true  false     Boolean
     1..5. "a".."b"  Range
     1, "x", ()      Tuple
+    (x: 1, y: 2)    Record (Tuple with fields names)
     [1, 2, 3]       Array
     'x  '(+ 1)      ASTNode
 
