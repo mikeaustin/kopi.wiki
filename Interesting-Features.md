@@ -1,3 +1,9 @@
+## Asynchronous Expressions
+
+Every expression in Kopi is asynchronous. Under the hood, it's coordinated by promises and waiting for them so the code looks synchronous. Imagine adding an *await* to nearly every expression in JavaScript.
+
+    fetch "https://google.com" | length
+
 ## Pattern Matching
 
 Assignment and function parameters support pattern matching, and when used with *match*, become the basis for conditionals in Kopi. You can even pass named functions to match, or pass in a named tuple. This allows you to compose matches in interesting ways.
