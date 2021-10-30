@@ -124,3 +124,13 @@ Internally, coroutines are simply functions that return a resolved promise, but 
 ## Typechecking
 
 [In Progress] Kopi will support static typechecking, which is simplified by the minimal syntax. Union types and type inference will allow you to code without needing to write type annotations. tests/typecheck.kopi shows current support for basic typechecking.
+
+## Conveniences
+
+String concatenation via apply. Using ++ (concatenate) for longs chains of strings and variables generates clutter. apply() is defined for strings as concat(), so you can just concatenate strings by juxtaposition.
+
+    (indent level) "<" tag attrs ">" (char 10)
+
+Calling methods without having to use pipelining syntax.
+
+    '(toFixed 2) 5  5 | toFixed 2
