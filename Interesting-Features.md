@@ -57,14 +57,12 @@ Kopi supports literals for dictionaries, arrays, and tuples/records, and looks v
 
     data = {
       "menu": {
-    "id": "file"
-    "value": "File"
-    "popup": {
-      "menuitem": [
-        { "value": "New", "onclick": "CreateNewDoc()" }
-        { "value": "Open", "onclick": "OpenDoc()" }
-        { "value": "Close", "onclick": "CloseDoc()" }
-      ]
+      "id": "file"
+      "value": "File"
+      "popup": {
+        "menuitem": [
+          { "value": "New", "onclick": "CreateNewDoc()" }
+          { "value": "Open", "onclick": "OpenDoc()" }
+        ]
+      }
     }
-  }
-
