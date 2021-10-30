@@ -57,9 +57,15 @@ Method are defined externally so there is no monkey patching – they are scoped
 
 ## Predicate Functions
 
-All functions support predicates. Used in conjunction with *map* or *match*, they filter or match like guards in other languages.
+[In Progress] Functions support predicates. Used in conjunction with *map* or *match*, they filter or match like guards in other languages.
 
     1..10 | map n [even n] => n * n
+
+    x = match 1.5 (
+      n [n > 0] => 1
+      n [n < 0] => 0
+      n         => n
+    )
 
 ## Literal Collections
 
