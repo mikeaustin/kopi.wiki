@@ -68,3 +68,9 @@ Kopi supports literals for dictionaries, arrays, and tuples/records, and looks v
         ]
       }
     }
+
+## Collection Library
+
+[In Progress] Kopi will come with a minimal, but comprehensive set of collection operations.
+
+    [1, 2, 3] | append [4, 5] | insert 0 [0] | replace 0..2 ["hi"]
