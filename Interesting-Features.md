@@ -1,6 +1,6 @@
 ## Pattern Matching
 
-Assignment and function parameters support pattern matching, and when used with *match*, become the basis for conditionals in Kopi.
+Assignment and function parameters support pattern matching, and when used with *match*, become the basis for conditionals in Kopi. You can even pass named functions to match, or pass in a named tuple. This allows you to compose matches in interesting ways.
 
     a, b, [c] = 1, 2, [3]
 
@@ -8,6 +8,8 @@ Assignment and function parameters support pattern matching, and when used with 
       0 => 1
       n => n * factorial (n - 1)
     )
+
+    match (f, g)
 
 ## Tuples and Records
 
