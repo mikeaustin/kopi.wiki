@@ -93,7 +93,7 @@ Ok, enough with the async stuff. What are some other things that Kopi can do? We
 
 This prints only even numbers. Functions have predicates/guards that can allow functions such as map to also filter:
 
-    print $ 1..5 | map n @ even n => n * n
+    print $ 1..5 | map n [even n] => n * n
 
 This prints 1.00, 2.00, and so on - showing method calling shorthand syntax (an astnode is a function):
 
