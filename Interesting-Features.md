@@ -1,11 +1,38 @@
-## No Keywords
+## Pattern Matching
 
-There are no keywords or special forms other than functions and pattern matching. Below passes a tuple of functions to *match*.
+Assignment and function parameters support pattern matching, and when used with *match*, become the basis for conditionals in Kopi.
+
+    a, b, [c] = 1, 2, [3]
 
     factorial n = match n (
       0 => 1
       n => n * factorial (n - 1)
     )
+
+## Tuples as Records
+
+Tuples and records are unified, and support default values. They are often used as the argument to a function.
+
+    person = Person (name: "Joe", age: 30)
+
+
+## Object Piping
+
+Pipes allow you to string together operations in an clean, simple way.
+
+    print $ "abcaba" | split "" | _reduce {:} $ (a, c) => {
+      a | update c $ (n = 0) => n + 1
+    }
+
+## Extension Methods
+
+Method are defined externally so there is no monkey patching – they are scoped lexically. Any accessible type can be extended.
+
+    extend Point (
+      length: (:x, :y) => () => (x * x + y * y) | sqrt
+    )
+
+    Point (10, 20) | length
 
 ## Predicate Functions
 
