@@ -114,3 +114,7 @@ Internally, coroutines are simply functions that return a resolved promise, but 
 ## Enumerables
 
 [In Progress]
+
+## Typechecking
+
+[In Progress] Kopi will support static typechecking, which is simplified by the minimal syntax. Union types and type inference will allow you to code without needing to write type annotations. tests/typecheck.kopi shows current support for basic typechecking.
