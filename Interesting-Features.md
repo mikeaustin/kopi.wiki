@@ -74,3 +74,5 @@ Kopi supports literals for dictionaries, arrays, and tuples/records, and looks v
 [In Progress] Kopi will come with a minimal, but comprehensive set of collection operations.
 
     [1, 2, 3] | append [4, 5] | insert 0 [0] | replace 0..2 ["hi"]
+
+    { "a": 1, "b": 2 } | replace "a" "c" | update "c" (value = 0) => value + 1
