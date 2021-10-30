@@ -61,8 +61,6 @@ All functions support predicates. Used in conjunction with *map* or *match*, the
 
     1..10 | map n [even n] => n * n
 
-## Operator Overloading
-
 ## Literal Collections
 
 Kopi supports literals for dictionaries, arrays, ranges (intervals), and tuples/records, and looks very similar to JSON. When collection items are on separate lines, no comma is needed.
@@ -100,6 +98,18 @@ As you've probably noticed, the syntax looks curiously like Haskell or Scala. Th
     generateAttrString (name, value) = {
       " " ++ name ++ "='" ++ value ++ "'"
     }
+
+## Coroutines
+
+Internally, coroutines are simply functions that return a resolved promise, but continue running. They are useful for concurrent programming, managing state, and creating generators.
+
+    generator = spawn () => {
+      loop (exit) => {
+        yield (b) => a * b
+      }
+    }
+
+    send generator 5
 
 ## Enumerables
 
