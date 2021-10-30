@@ -37,7 +37,7 @@ Tuples provide operations to map over multiple collection in parallel (like zip)
 
     1..2, 3..4 | product (a, b) => a * b
 
-## Object Piping
+## Object Pipelining
 
 Pipes allow you to string together operations in a clean, simple way. Pipe methods can be defined with extension methods, described below. Methods can also be called with the *'(method arg)* syntax when you don't need chaining.
 
