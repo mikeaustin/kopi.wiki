@@ -9,13 +9,21 @@ Assignment and function parameters support pattern matching, and when used with 
       n => n * factorial (n - 1)
     )
 
-## Tuples as Records
+## Tuples and Records
 
 Tuples and records are unified, and support default values. They are often used as the argument to a function.
 
     Vector (1, 2)
 
     person = (name: "Joe", age: 30)
+
+## Tuple Operations
+
+Tuples provide operations to map over multiple collection in parallel (like zip), or perform a cartesian product.
+
+    1..5, "a.."z" | map (n, c) => String n ++ c
+
+    1..2, 3..4 | product (a, b) => a * b
 
 ## Object Piping
 
@@ -40,3 +48,6 @@ Method are defined externally so there is no monkey patching – they are scoped
 All functions support predicates. Used in conjunction with *map* or *match*, they filter or match like guards in other languages.
 
     1..10 | map n [even n] => n * n
+
+## Operator Overloading
+
