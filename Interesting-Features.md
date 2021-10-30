@@ -12,7 +12,7 @@ Assignment and function parameters support pattern matching, and when used with 
 
     a, b, [c] = 1, 2, [3]
 
-    factorial n = match n (
+    factorial (n) = match n (
       0 => 1
       n => n * factorial (n - 1)
     )
