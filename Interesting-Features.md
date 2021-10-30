@@ -13,9 +13,11 @@ Assignment and function parameters support pattern matching, and when used with 
 
 Tuples and records are unified, and support default values. They are often used as the argument to a function.
 
-    Vector (1, 2)
-
+    person = ("Joe", age: 30)
     person = (name: "Joe", age: 30)
+
+    peron.0, person.1
+    :name, :age = person
 
 ## Tuple Operations
 
