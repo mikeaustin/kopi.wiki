@@ -65,14 +65,14 @@ All functions support predicates. Used in conjunction with *map* or *match*, the
 
 ## Literal Collections
 
-Kopi supports literals for dictionaries, arrays, and tuples/records, and looks very similar to JSON. When collection items are on separate lines, no comma is needed.
+Kopi supports literals for dictionaries, arrays, ranges (intervals), and tuples/records, and looks very similar to JSON. When collection items are on separate lines, no comma is needed.
 
     data = {
       "menu": {
         "title": "File"
         "items": [
-          { "title": "New", value: (1, 2, 3), "onclick": "CreateNewDoc()" }
-          { "title": "Open", value: (4, 5, 6), "onclick": "OpenDoc()" }
+          { "title": "New", value: (1, 2), "validate": 1..10 }
+          { "title": "Open", value: (3, 4), "validate": "a".."z" }
         ]
       }
     }
@@ -84,3 +84,23 @@ Kopi supports literals for dictionaries, arrays, and tuples/records, and looks v
     [1, 2, 3] | append [4, 5] | insert 0 [0] | replace 0..2 ["hi"]
 
     { "a": 1, "b": 2 } | replace "a" "c" | update "c" (value = 0) => value + 1
+
+## Operator Overloading
+
+[In Progress] A small set of operators can be defined for types. This makes it easy to use types such as vectors, complex numbers, user-defined collections, and so on.
+
+    ("a" ++ "b", [1] ++ [2]
+
+    Vector (10, 20) + Vector (2, 3)
+
+## Terse Syntax
+
+As you've probably noticed, the syntax looks curiously like Haskell or Scala. This is no accident, as this family of languages are terse yet descriptive and flexible, and directly support currying and partial application.
+
+    generateAttrString (name, value) = {
+      " " ++ name ++ "='" ++ value ++ "'"
+    }
+
+## Enumerables
+
+[In Progress]
