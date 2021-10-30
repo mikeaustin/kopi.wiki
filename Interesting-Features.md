@@ -13,8 +13,9 @@ Assignment and function parameters support pattern matching, and when used with 
 
 Tuples and records are unified, and support default values. They are often used as the argument to a function.
 
-    person = Person (name: "Joe", age: 30)
+    Vector (1, 2)
 
+    person = (name: "Joe", age: 30)
 
 ## Object Piping
 
