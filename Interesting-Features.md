@@ -53,16 +53,15 @@ All functions support predicates. Used in conjunction with *map* or *match*, the
 
 ## Literal Collections
 
-Kopi supports literals for dictionaries, arrays, and tuples/records, and looks very similar to JSON.
+Kopi supports literals for dictionaries, arrays, and tuples/records, and looks very similar to JSON. When collection items are on separate lines, no comma is needed.
 
     data = {
       "menu": {
-      "id": "file"
-      "value": "File"
-      "popup": {
-        "menuitem": [
-          { "value": "New", "onclick": "CreateNewDoc()" }
-          { "value": "Open", "onclick": "OpenDoc()" }
+        "id": "file"
+        "title": "File"
+        "items": [
+          { "title": "New", value: (1, 2, 3), "onclick": "CreateNewDoc()" }
+          { "title": "Open", value: (4, 5, 6), "onclick": "OpenDoc()" }
         ]
       }
     }
