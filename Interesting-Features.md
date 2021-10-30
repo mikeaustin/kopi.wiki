@@ -1,6 +1,8 @@
-## Asynchronous Expressions
+## Asynchronous
 
-Every expression in Kopi is asynchronous. Under the hood, it's coordinated by promises and waiting for them so the code looks synchronous. Imagine adding an *await* to nearly every expression in JavaScript.
+Every expression in Kopi is asynchronous. Under the hood, it's all coordinated by promises so the code looks synchronous. Imagine adding an *await* to nearly every expression in JavaScript.
+
+    print ("Hi, " ++ input "What is your name?")
 
     fetch "https://google.com" | length
 
