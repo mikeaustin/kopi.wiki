@@ -29,7 +29,7 @@ Tuples provide operations to map over multiple collection in parallel (like zip)
 
 ## Object Piping
 
-Pipes allow you to string together operations in an clean, simple way.
+Pipes allow you to string together operations in a clean, simple way. Pipe methods can be defined with extension methods, described below. Methods can also be called with the *'(method arg)* syntax when you don't need chaining.
 
     print $ "abcaba" | split "" | _reduce {:} $ (a, c) => {
       a | update c $ (n = 0) => n + 1
