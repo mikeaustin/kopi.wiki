@@ -131,6 +131,8 @@ String concatenation via apply. Using ++ (concatenate) for longs chains of strin
 
     (indent level) "<" tag attrs ">" (char 10)
 
-Calling methods without having to use pipelining syntax.
+Method invocation via apply expression. Being able to call a method in standard function syntax is useful when passing to *map*, or when you only need to call one method without using a pipeline.
 
-    '(toFixed 2) 5  5 | toFixed 2
+    '(toFixed 2) 5   is identical to   5 | toFixed 2
+
+    1..10 | map '(toFixed 2)  # 1..10 map (n) => (n | toFixed 2)
