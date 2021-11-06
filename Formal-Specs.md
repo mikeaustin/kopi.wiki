@@ -5,6 +5,7 @@
     x = 1
     a, [b] = 1, [2]
     f (a, b) (c) = a * b + c
+    1..5 | map (n) [even n] => n * n
 
 ### Functions
 
