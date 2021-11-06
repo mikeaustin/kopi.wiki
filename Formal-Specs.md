@@ -24,6 +24,7 @@
     {"a": 2}    Dict
     1..5        Range
     'bold       ASTNode
+    { code }    Block
 
 ### Patterns
 
