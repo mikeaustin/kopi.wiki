@@ -145,5 +145,5 @@ Error handling is Kopi is achieved with pattern matching function 'hasError and 
       match (makeName nameStr, makeEmail emailStr) (
         tuple ['hasErrors tuple] => Error (message: "Can't create User: " ++ 'errors tuple)
         name, email              => Person (name: name, email: email)
-  )
-}
+      )
+    }
