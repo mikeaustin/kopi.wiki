@@ -136,3 +136,14 @@ Method invocation via apply expression. Being able to call a method in standard 
     '(toFixed 2) 5   is identical to   5 | toFixed 2
 
     1..10 | map '(toFixed 2)  # 1..10 map (n) => (n | toFixed 2)
+
+## Error Handling
+
+Error handling is Kopi is achieved with pattern matching function 'hasError and and 'errors. Using these, you can easily propagate multiple errors up the chain.
+
+    makeUser (nameStr, emailStr) = {
+      match (makeName nameStr, makeEmail emailStr) (
+        tuple ['hasErrors tuple] => Error (message: "Can't create User: " ++ 'errors tuple)
+        name, email              => Person (name: name, email: email)
+  )
+}
