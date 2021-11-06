@@ -18,6 +18,7 @@
     3.14        Number
     "hi"        String
     1, "x"      Tuple
+    (x: 1)      Record
     [1, 2]      Array
     {"a": 2}    Dict
     1..5        Range
