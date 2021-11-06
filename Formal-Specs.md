@@ -24,6 +24,14 @@
     1..5        Range
     'bold       ASTNode
 
+### Patterns
+
+    x      Identifier
+    3.14   Number
+    "hi"   String
+    1 | 2  Union
+    Foo x  Constructor
+
 ## Features
 
 ### No Keywords
