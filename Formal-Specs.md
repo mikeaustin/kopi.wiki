@@ -1,3 +1,28 @@
+## Synatax
+
+Pattern Matching
+
+x = 1
+a, [b] = 1, [2]
+f (a, b) (c) = a * b + c
+
+Functions
+
+f (1, 2) 3
+
+## Types
+
+<top>       Any
+<bottom>    None
+()          Unit
+3.14        Number
+"hi"        String
+1, "2"      Tuple
+[1, 2]      Array
+{"a": 2}    Dict
+1..5        Range
+'bold       ASTNode
+
 ## Features
 
 ### No Keywords
