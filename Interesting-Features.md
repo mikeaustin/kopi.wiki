@@ -117,7 +117,13 @@ Internally, coroutines are simply functions that return a resolved promise, but 
 
     send generator 5
 
-## Enumerables
+## Traits
+
+Traits allow you extend the functionality of a type, reusing existing code.
+
+    extend String (Comparable) (
+      compare: (this) => (that) => …
+    )
 
 [In Progress]
 
