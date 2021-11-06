@@ -1,16 +1,16 @@
-## Synatax
+## Syntax
 
-Pattern Matching
+### Pattern Matching
 
     x = 1
     a, [b] = 1, [2]
     f (a, b) (c) = a * b + c
 
-Functions
+### Functions
 
     f (1, 2) 3
 
-## Types
+### Types
 
     <top>       Any
     <bottom>    None
