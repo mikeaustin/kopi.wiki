@@ -7,6 +7,9 @@
     f (a, b) (c) = a * b + c
     1..5 | map (n) [even n] => n * n
 
+    Point = type (x: Number, y: Number)
+    point = Point (x: 10, y: 20)
+
 ### Functions
 
     f (1, 2) 3
