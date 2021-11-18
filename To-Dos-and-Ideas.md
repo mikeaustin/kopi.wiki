@@ -32,12 +32,6 @@ Partially implemented
 
     print "Hello, {name}."
 
-### Better array element parsing
-
-    Currently need to () many elements
-
-### Array indexing and slicing
-
 ### Support for BigInt
 
 ### Static typing
@@ -54,6 +48,8 @@ Partially implemented
     When a coroutine sends, a queue of [promise, promise] is created, one to send message, one to reply.
 
 ### Browser support
+
+Partially implemented
 
 ### Node canvas support
 
