@@ -93,7 +93,7 @@ Kopi supports literals for dictionaries, arrays, ranges (intervals), and tuples/
 
 [In Progress] A small set of operators can be defined for types. This makes it easy to use types such as vectors, complex numbers, user-defined collections, and so on.
 
-    ("a" ++ "b", [1] ++ [2]
+    ("a" ++ "b", [1] ++ [2])
 
     Vector (10, 20) + Vector (2, 3)
 
