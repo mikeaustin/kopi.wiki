@@ -6,6 +6,8 @@
     npm start test/basics.kopi (or any other file)
     npm start (run the REPL)
 
+You can also go to https://mike-austin.com/kopi to experiment with Kopi in a browser
+
 # Getting started with Kopi
 
 ## Introduction
