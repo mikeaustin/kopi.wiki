@@ -117,6 +117,17 @@ Internally, coroutines are simply functions that return a resolved promise, but 
 
     send generator 5
 
+## Code Reloading
+
+Importing functions/values from another file is easy using the import function, which returns a record of the exported values. You can import whenever and wherever you like.
+
+    loop () => {
+      (:f, :g) = import "functions.kopi"
+
+      print "f () = " ++ String (f x)
+      input "Press ENTER to reload imports"
+    }
+
 ## Traits
 
 Traits allow you extend the functionality of a type, reusing existing code.
