@@ -62,5 +62,8 @@
                        )
     read file          read "book.txt"
     fetch              fetch "https://google.com"
-    spawn              spawn () => print "hello"
+    spawn              spawn () => {
+                         sleep 1
+                         yield (x) => x * x
+                       }
     yield fn           result = yield (x) => x * x
