@@ -1,6 +1,7 @@
 ## Syntax
 
     a, b = 1, 2        Assignment (Pattern matching)
+    f x = x * x        Function definition
     print "hello"      Function application
     print (1 + 2)      Expression parentheses
     print $ 1 + 2      Low precedence application operator
@@ -21,6 +22,7 @@
     (a: 1, b: "x")     Record      .field  map  product
     [1, 2, 3]          Array       ++  size  emptyValue  append  join
     { "key": 1 }       Dictionary  ==  set  get  update
+    Vector [1, 2]      Vector      +  *  .()  size  sum  length
     'abc  '(+ 1)       ASTNode     apply
                        @Iterable   each  map  flatMap  reduce  find splitOn  splitEvery  count
                        @Numeric    floor  ceil  abs  log  exp  round  sqrt  sin  cos  tan
@@ -29,7 +31,14 @@
      
 ## Functions
 
-    match           factorial (n) = match n (
+    match val fns   factorial (n) = match n (
                       0 => 1
                       n => n * factorial (n - 1)
                     )
+    loop fn         loop (x = 1) {
+                      print x  # break
+                      x + 1
+                    }
+    import file     import "array.kopi"
+    spawn           spawn () => print "hello"
+    yield fn        result = yield (x) => x * x
