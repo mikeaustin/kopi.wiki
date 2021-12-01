@@ -10,7 +10,7 @@
     "ab" ++ "cd"       Concatenation operator
     tuple.0            Tuple field access by index
     tuple.field        Tuple field access by name
-    array.(index)      Array element access by index - Can also use range (0..2) for a slice, and tuple (0, 2) for picking
+    array.(index)      Array element access by index - range (0..2) for a slice, tuple (0, 2) for picking
     dict.(key)         Dictionary element access by key
     dict.(a, b)        ?
     "a" | succ 2       Method pipe application
