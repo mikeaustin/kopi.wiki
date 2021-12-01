@@ -73,3 +73,59 @@ There are no keywords, just curried functions and pattern matching. Conditions a
     1..10 2                Range application is used to indicate the "by" value
     '(_toFixed 2) 5        ApplyExpression or Identifier AST node application invokes methods
     a, b | map add         Iterate over multiple collections using tuple's map method
+
+## Examples
+
+    factorial (n) = {
+      loop (n = n, acc = 1) => match n (
+        0 => break acc
+        n => (n - 1, acc * n)
+      )
+    }
+
+
+    print $ 1..16 | reduce {} $ (doors, n) => {
+      n..16 n | reduce doors $ (doors, n) => {
+        doors | update n $ (open = false) => !open
+      }
+    }
+
+
+    words = "abc def ghi abc def abc"
+
+    print $ words | split " " | reduce {} $ (counts, word) => {
+      counts | update word $ (count = 0) => count + 1
+    }
+
+
+    Point = type (x: Int, y: Int)
+    point = Point (x: 1, y: 1)
+
+    extend Point (
+      length: (:x, :y) => () => (x * x + y * y) | sqrt
+    )
+
+    print $ point | length
+
+
+    coroutine = spawn () => {
+      loop (x = 1) => {
+        yield (x) => match x (
+          n => n * n
+        )
+        x + 1
+      }
+    }
+
+    send coroutine 5
+
+
+    documentTree = (
+      html () [
+        text "Hello"
+        ul (id: "id", class: "class") [
+          li (class: "item") [text 1]
+          li (class: "item") [text 2]
+        ]
+      ]
+    )
