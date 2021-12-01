@@ -25,9 +25,9 @@ There are no keywords, just curried functions and pattern matching. Conditions a
     1  -2.5  3.14      Number        +  -  *  /  %  ==  !=  <  <= > >=  succ  apply
     "hello, world"     String        ++  ==  !=  <  <=  >  >=  .()  size  succ  apply  split  trim
     true  false        Boolean       ==  !=  !
+    1, "abc", ()       Tuple         .N  map  product
     (x) => x * x       Function
     1..5  "a".."b"     Range         .from  .to  .by  toArray  emptyValue  apply
-    1, "abc", ()       Tuple         .N  map  product
     (a: 1, b: "x")     Record        .field  map  product
     [1, 2, 3]          Array         ++  size  emptyValue  append  join
     { "key": 1 }       Dictionary    ==  set  get  update    Can set keys dynamically with  { (key): val }
@@ -72,3 +72,4 @@ There are no keywords, just curried functions and pattern matching. Conditions a
     10 ft + 2 in           Number application can be used for units (ft 10)
     1..10 2                Range application is used to indicate the "by" value
     '(_toFixed 2) 5        ApplyExpression or Identifier AST node application invokes methods
+    a, b | map add         Iterate over multiple collections using tuple's map method
