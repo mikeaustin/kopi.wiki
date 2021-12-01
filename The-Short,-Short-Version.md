@@ -49,12 +49,10 @@ Kopi is a simple language. There are no keywords, just curried functions and pat
                          0 => 1
                          n => n * factorial (n - 1)
                        )
-    loop fn            loop (x = 1) => {
-                         match x (
-                           n [n == 5] => break n
-                           _          => x + 1
-                         )
-                       }
+    loop fn            loop (x = 1) => match x (
+                         n [n == 5] => break n
+                         _          => x + 1
+                       )
     extend type fns    extend Number (
                          add: (this) => (that) => this + that
                        )
@@ -65,3 +63,4 @@ Kopi is a simple language. There are no keywords, just curried functions and pat
                          yield (x) => x * x
                        }
     yield fn           result = yield (x) => x * x
+    send co data       send squares 5
