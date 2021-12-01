@@ -7,6 +7,7 @@
     print "hello"      Function application
     print (1 + 2)      Expression parentheses
     print $ 1 + 2      Low precedence application operator
+    "ab" ++ "cd"       Concatenation operator
     tuple.0            Tuple field access by index
     tuple.field        Tuple field access by name
     array.(index)      Array element access by index
@@ -14,8 +15,9 @@
     array.(0, 2)       Array element access by tuple (pick)
     dict.(key)         Dictionary element access by key
     dict.(a, b)        ?
-    "a" | succ 2       Method application
-    "ab" ++ "cd"       Concatenation operator
+    "a" | succ 2       Method pipe application
+    '(succ 2) "a"      Method function application
+    { print 5 }        Block (multiple expressions)
 
 ## Types
 
@@ -53,6 +55,11 @@
                          print x  # break
                          x + 1
                        }
+    extend type fns    extend String (
+                         capitalize: (this) => () => {
+                           'toUpper this.(0..1) ++ this.(1..)
+                         }
+                       )
     read file          read "book.txt"
     fetch              fetch "https://google.com"
     spawn              spawn () => print "hello"
