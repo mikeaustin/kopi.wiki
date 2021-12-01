@@ -67,7 +67,9 @@ Kopi is a simple language. There are no keywords, just curried functions and pat
 
 ## Conveniences
 
-"foo" bar "baz"        String application is concatenation (++)
-10 ft + 2 in           Number application can be used for units (ft 10)
-1..10 2                Range application is used to indicate the "by" value
-'(_toFixed 2) 5        ApplyExpression or Identifier AST node application invokes methods
+    Syntax                 Description
+    —————————————————————— —————————————————————————————————————————————————————————————————————
+    "foo" bar "baz"        String application is concatenation (++)
+    10 ft + 2 in           Number application can be used for units (ft 10)
+    1..10 2                Range application is used to indicate the "by" value
+    '(_toFixed 2) 5        ApplyExpression or Identifier AST node application invokes methods
