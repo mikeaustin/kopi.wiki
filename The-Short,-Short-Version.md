@@ -35,19 +35,19 @@
      
 ## Functions
 
-    import file     :ul, :li = import "html.kopi"
-    export rec      export (
-                      func: (x) => x * x
-                    )
-    match val fns   factorial (n) = match n (
-                      0 => 1
-                      n => n * factorial (n - 1)
-                    )
-    loop fn         loop (x = 1) => {
-                      print x  # break
-                      x + 1
-                    }
-    read file       read "book.txt"
-    fetch           fetch "https://google.com"
-    spawn           spawn () => print "hello"
-    yield fn        result = yield (x) => x * x
+    import file        :ul, :li = import "html.kopi"
+    export rec         export (
+                         func: (x) => x * x
+                       )
+    match val fns      factorial (n) = match n (
+                         0 => 1
+                         n => n * factorial (n - 1)
+                       )
+    loop fn            loop (x = 1) => {
+                         print x  # break
+                         x + 1
+                       }
+    read file          read "book.txt"
+    fetch              fetch "https://google.com"
+    spawn              spawn () => print "hello"
+    yield fn           result = yield (x) => x * x
