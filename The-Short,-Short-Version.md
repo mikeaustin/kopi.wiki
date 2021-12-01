@@ -1,6 +1,6 @@
 ## Syntax
 
-    Example            Description
+    Syntax             Description
     ================== ========================================
     a, b = 1, 2        Assignment (Pattern matching)
     f x = x * x        Function definition
@@ -19,7 +19,7 @@
 
 ## Types
 
-    Example            Type          Fields and Methods
+    Literal            Type          Fields and Methods
     ================== ============= ================================================================================
     1  -2.5  3.14      Number        +  -  *  /  %  ==  !=  <  <= > >=  succ  apply (units)
     "hello, world"     String        ++  ==  !=  <  <=  >  >=  .()  size  succ  apply (concat)  split  trim
