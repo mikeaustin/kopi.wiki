@@ -3,7 +3,7 @@
     Syntax             Description
     ================== ========================================
     a, b = 1, 2        Assignment (Pattern matching)
-    f x = x * x        Function definition
+    f (x) = x * x        Function definition
     print "hello"      Function application
     print (1 + 2)      Expression parentheses
     print $ 1 + 2      Low precedence application operator
