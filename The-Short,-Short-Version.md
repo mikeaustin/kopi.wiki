@@ -1,17 +1,14 @@
 ## Syntax
 
-    <statement> = <pattern> "=" <expression>
-    <expression> = <apply-expression>
-    function arg [, arg]*
-    pattern = <
-
     a, b = 1, 2        Assignment (Pattern matching)
     print "hello"      Function application
-    tuple.0            Tuple field access
+    print (1 + 2)      Expression parentheses
+    print $ 1 + 2      Low precedence application operator
+    tuple.0            Tuple field access by index
+    tuple.foo          Tuple field access by name
     array.(n)          Element access   array.(0..2)  array.(0, 2)
     "a" | succ 2       Method application
     "ab" ++ "cd"       Concatenation operator
-    1..5  "a".."b"     Range operator
 
 ## Types
 
@@ -28,6 +25,8 @@
                        @Iterable   each  map  flatMap  reduce  find splitOn  splitEvery  count
                        @Numeric    floor  ceil  abs  log  exp  round  sqrt  sin  cos  tan
 
+    { (key): val }
+     
 ## Functions
 
     match           factorial (n) = match n (
