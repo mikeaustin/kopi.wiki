@@ -1,4 +1,4 @@
-Kopi is a simple language. There are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified by allowing field names, function parameters can have default values, and collection literals can be separated by newlines without a trailing comma. Functions can have predicates, used with match as guards, and map as a filter.
+Kopi is a simple language. There are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified by allowing field names, function parameters can have default values, and collection literals can be separated by newlines without a trailing comma. Functions can have predicates, used with match as guards, and with map as a filter.
 
 ## Syntax
 
