@@ -84,13 +84,6 @@ There are no keywords, just curried functions and pattern matching. Conditions a
     }
 
 
-    print $ 1..16 | reduce {} $ (doors, n) => {
-      n..16 n | reduce doors $ (doors, n) => {
-        doors | update n $ (open = false) => !open
-      }
-    }
-
-
     words = "abc def ghi abc def abc"
 
     print $ words | split " " | reduce {} $ (counts, word) => {
