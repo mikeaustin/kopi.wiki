@@ -1,7 +1,7 @@
 ## Syntax
 
     Syntax             Description
-    ================== ========================================
+    —————————————————— ————————————————————————————————————————
     a, b = 1, 2        Assignment (Pattern matching)
     f (x) = x * x        Function definition
     print "hello"      Function application
@@ -22,7 +22,7 @@
 ## Types
 
     Literal            Type          Fields and Methods
-    ================== ============= ================================================================================
+    —————————————————— ————————————— ————————————————————————————————————————————————————————————————————————————————
     1  -2.5  3.14      Number        +  -  *  /  %  ==  !=  <  <= > >=  succ  apply (units)
     "hello, world"     String        ++  ==  !=  <  <=  >  >=  .()  size  succ  apply (concat)  split  trim
     true  false        Boolean       ==  !=  !
@@ -42,7 +42,7 @@
 ## Functions
 
     Function           Example
-    ================== ================================================================================
+    —————————————————— ————————————————————————————————————————————————————————————————————————————————
     import file        :ul, :li = import "html.kopi"
     export rec         export (
                          func: (x) => x * x
