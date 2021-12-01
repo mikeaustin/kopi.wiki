@@ -6,8 +6,12 @@
     print (1 + 2)      Expression parentheses
     print $ 1 + 2      Low precedence application operator
     tuple.0            Tuple field access by index
-    tuple.foo          Tuple field access by name
-    array.(n)          Element access   array.(0..2)  array.(0, 2)
+    tuple.field        Tuple field access by name
+    array.(index)      Array element access by index
+    array.(0..2)       Array element access by range (slice)
+    array.(0, 2)       Array element access by tuple (pick)
+    dict.(key)         Dictionary element access by key
+    dict.(a, b)        ?
     "a" | succ 2       Method application
     "ab" ++ "cd"       Concatenation operator
 
