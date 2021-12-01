@@ -35,7 +35,10 @@
      
 ## Functions
 
-    import file     import "array.kopi"
+    import file     :ul, :li = import "html.kopi"
+    export rec      export (
+                      func: (x) => x * x
+                    )
     match val fns   factorial (n) = match n (
                       0 => 1
                       n => n * factorial (n - 1)
