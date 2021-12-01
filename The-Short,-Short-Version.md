@@ -22,15 +22,15 @@ There are no keywords, just curried functions and pattern matching. Conditions a
 
     Literal            Type          Fields and Methods
     —————————————————— ————————————— ————————————————————————————————————————————————————————————————————————————————
-    1  -2.5  3.14      Number        +  -  *  /  %  ==  !=  <  <= > >=  succ  apply (units)
-    "hello, world"     String        ++  ==  !=  <  <=  >  >=  .()  size  succ  apply (concat)  split  trim
+    1  -2.5  3.14      Number        +  -  *  /  %  ==  !=  <  <= > >=  succ  apply
+    "hello, world"     String        ++  ==  !=  <  <=  >  >=  .()  size  succ  apply  split  trim
     true  false        Boolean       ==  !=  !
     (x) => x * x       Function
-    1..5  "a".."b"     Range         .from  .to  .by  toArray  emptyValue  apply (by)
+    1..5  "a".."b"     Range         .from  .to  .by  toArray  emptyValue  apply
     1, "abc", ()       Tuple         .N  map  product
     (a: 1, b: "x")     Record        .field  map  product
     [1, 2, 3]          Array         ++  size  emptyValue  append  join
-    { "key": 1 }       Dictionary    ==  set  get  update    { (key): val }
+    { "key": 1 }       Dictionary    ==  set  get  update    Can set keys dynamically with  { (key): val }
     Vector [1, 2]      Vector        +  *  .()  size  sum  length
     'abc  '(+ 1)       ASTNode       apply
                        @Iterable     each  map  flatMap  reduce  find splitOn  splitEvery  count
