@@ -76,6 +76,12 @@ There are no keywords, just curried functions and pattern matching. Conditions a
 
 ## Examples
 
+    print $ 1..10 | map n ['even n] => n * n
+
+
+    print $ 1..5, "a".."z" | map (n, c) => String n ++ c
+
+
     factorial (n) = {
       loop (n = n, acc = 1) => match n (
         0 => break acc
