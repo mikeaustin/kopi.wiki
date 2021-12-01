@@ -10,9 +10,7 @@
     "ab" ++ "cd"       Concatenation operator
     tuple.0            Tuple field access by index
     tuple.field        Tuple field access by name
-    array.(index)      Array element access by index
-    array.(0..2)       Array element access by range (slice)
-    array.(0, 2)       Array element access by tuple (pick)
+    array.(index)      Array element access by index - Can also use range (0..2) for a slice, and tuple (0, 2) for picking
     dict.(key)         Dictionary element access by key
     dict.(a, b)        ?
     "a" | succ 2       Method pipe application
@@ -31,14 +29,12 @@
     1, "abc", ()       Tuple         .N  map  product
     (a: 1, b: "x")     Record        .field  map  product
     [1, 2, 3]          Array         ++  size  emptyValue  append  join
-    { "key": 1 }       Dictionary    ==  set  get  update
+    { "key": 1 }       Dictionary    ==  set  get  update    { (key): val }
     Vector [1, 2]      Vector        +  *  .()  size  sum  length
     'abc  '(+ 1)       ASTNode       apply
                        @Iterable     each  map  flatMap  reduce  find splitOn  splitEvery  count
                        @Numeric      floor  ceil  abs  log  exp  round  sqrt  sin  cos  tan
-
-    { (key): val }
-     
+    
 ## Functions
 
     Function           Example
