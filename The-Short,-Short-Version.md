@@ -1,4 +1,4 @@
-Kopi is a simple language. There are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified by allowing field names, function parameters can have default values, and collection literals can be separated by newlines without a trailing comma.
+Kopi is a simple language. There are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified by allowing field names, function parameters can have default values, and collection literals can be separated by newlines without a trailing comma. Functions can have predicates, used with match as guards, and map as a filter.
 
 ## Syntax
 
@@ -50,13 +50,13 @@ Kopi is a simple language. There are no keywords, just curried functions and pat
                          n => n * factorial (n - 1)
                        )
     loop fn            loop (x = 1) => {
-                         print x  # break
-                         x + 1
+                         match x (
+                           n [n == 5] => break n
+                           _          => x + 1
+                         )
                        }
-    extend type fns    extend String (
-                         capitalize: (this) => () => {
-                           'toUpper this.(0..1) ++ this.(1..)
-                         }
+    extend type fns    extend Number (
+                         add: (this) => (that) => this + that
                        )
     read file          read "book.txt"
     fetch              fetch "https://google.com"
