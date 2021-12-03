@@ -59,6 +59,7 @@ Everything in Kopi is immutable and asynchronous. You can create 'state' by usin
                        )
     read file          read "book.txt"
     fetch              fetch "https://google.com"
+    sleep secs         sleep 0.5
     spawn              spawn () => {
                          sleep 1
     yield fn             result = yield (x) => x * x
