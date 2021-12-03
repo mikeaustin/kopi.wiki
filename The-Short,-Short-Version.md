@@ -1,4 +1,6 @@
-In Kopi, there are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified with field names. Function parameters can have default values, and collection literals can be separated by newlines without a trailing comma. Functions can have predicates, used with **_match_** as guards, and with **_map_** as a filter. Co-routines can be started with **_spawn_**, which receive and return values via **_yield_**. Everything is immutable and async.
+In Kopi, there are no keywords, just curried functions and pattern matching. Conditions are done using **_match_**, and repetitions is done using **_loop_**. Tuples and records are unified with field names. Function parameters can have default values, and collection literals can be separated by newlines without a trailing comma. Functions can have predicates, used with **_match_** as guards, and with **_map_** as a filter. Co-routines can be started with **_spawn_**, which receive and return values via **_yield_**.
+
+Everything in Kopi is immutable and asynchronous. You can create 'state' by using loops or recursion, or by using coroutines. Everything is coordinated by promises and waiting for them, so the syntax looks synchronous.
 
 ## Syntax
 
