@@ -34,6 +34,7 @@ Everything in Kopi is immutable and asynchronous. You can create 'state' by usin
     [1, 2, 3]          Array         ++  size  emptyValue  append  join
     { "key": 1 }       Dictionary    ==  set  get  update    Can set keys dynamically with  { (key): val }
     Vector [1, 2]      Vector        +  *  .()  size  sum  length
+    Enum (Sun: 0, …)   Enumerator    iterator  emptyValue  first  last
     'abc  '(+ 1)       ASTNode       apply
                        @Iterable     each  map  flatMap  reduce  find splitOn  splitEvery  count
                        @Numeric      floor  ceil  abs  log  exp  round  sqrt  sin  cos  tan
