@@ -61,9 +61,8 @@ Everything in Kopi is immutable and asynchronous. You can create 'state' by usin
     fetch              fetch "https://google.com"
     spawn              spawn () => {
                          sleep 1
-                         yield (x) => x * x
+    yield fn             result = yield (x) => x * x
                        }
-    yield fn           result = yield (x) => x * x
     send co data       send squares 5
 
 ## Conveniences
