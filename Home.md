@@ -1,155 +1,188 @@
-# Installing and running
-
-    git clone https://github.com/mikeaustin/kopi.git
-    cd kopi/packages/kopi
-    npm install
-    npm start test/basics.kopi (or any other file)
-    npm start (run the REPL)
-
-You can also go to https://mike-austin.com/kopi to experiment with Kopi in a browser
-
 # Getting started with Kopi
 
 ## Introduction
 
-Kopi is an experiment in designing a languages with no keywords, having no mutation, and being completely async.
+Kopi is a small, immutable, 100% async programming language. It supports several literal types, and has pattern matching, lazy streams, and coroutines. It is still a research project, but we'll see where it goes. The wiki pages for the previous version of Kopi are marked "Old".
 
-### 100% async
+Visit https://mike-austin.com/react-desktop to try Kopi out in a REPL, or view the [Kopi introduction slides](https://docs.google.com/presentation/d/1vt1DKGXPLQjV1xqQk38chO53OM-OCTxwJEBC3fcPBsU/edit?usp=sharing).
 
-Wait, what? How can everything be async and not be a complete mess? Simple - it's async, but coordinated entirely by promises, values that wait to be resolved. Think of a train track with multiple trains on the same track. They can move independently between each other, front to back, but they are all bound to the same path. They can't crash into each other or jump over each other to change positions. This allows you to do things like fetch data or prompt for input, while still having the feel of a synchronous flow.
+## Kopi Basics
 
-### No keywords
+There are only a handfull of rules that make up the syntax of Kopi, which can be nested and combined to create larger structures. In addition to the many literal types, patterns are used for variable assignment, destructuring, and matching values.
 
-No keywords? How do you even write "if" conditions, or "switch" or write "for" loops? Simple - a whole lot can be done with just pattern matching (assignment) and functions. Loops? Recursion. "switch"? A tuple of functions. If statements? Function pattern matching with guards. Even 'let' is just a function, which immediately applies it's argument, which is a function. The function can have default arguments, so behaves like other languages' 'let' syntax, but again, it's just a function.
+### Literal Types
 
-### No mutation
+There are several literal types in Kopi, including Number, String, Boolean, Range, ASTree, Tuple, Array, and Dict. Here are a few example of these types:
 
-In many functional languages, such as Haskell, there is no variable re-assignment. You can't just set a variable to another value, or update a dictionary and have other code pointing to it read new values from it. There has been a movement in JavaScript, and in other non-functional languages to avoid mutation. Mutability makes reasoning about and debugging code more difficult, and sometimes makes testing impossible or very difficult. How do you actually change values then? Simple - you use recursion. Or, you use co-routines (described later) to store values that can be updated and read.
+```
+1  "2"  true  1..5  'foo  (1, "2")  [1, 2]  { 1: 2 }
+```
 
-## First examples
+### Operators
 
-### The basics
+Let's start with some basic math. Kopi uses infix syntax for operators, with precedence rules similar to JavaScript and many other languages. The (unedited) code above will be parsed as `1 + (2 * (3 ^ 4))`.
 
-Let's start off by showing how being async can simplify you code:
+Try editing the code below to see various results.
 
-    "Hi, " ++ input "What's your name?" ++ "."
+```kopi
+1 + 2 * 3 ^ 4
+```
 
-This will ask you for your name, then print "Hi, <your name>". Dead simple. It actually feels too simple right? Like it's really just blocking synchronously. But is is all asynchronous - behind the scenes, every expression is "await"ed, waiting for a promise to be resolved. Let's try another:
+There are other operators such as releational (`==` `!=` `>` `<` `<=` `>=`), logical (`&&` `||`), and concat/merge (`++` `<<`).
 
-    (sleep 1) + (sleep 1)
+The conditional `? :` operator is used to test a value, and evaluate the true or false expression, respectively.
 
-Sleep returns it's argument, but only after it has slept (paused) for that amount of time in seconds. In this case, the first one waits 1 second, then returns 1. Then the argument to "+" is evaluated and it also sleeps for a second. Once that finishes, "+" can add the two values, resulting in "2".
+```kopi
+-1 < 0 ? 1 : -1
+```
 
-### Concurrency
+### Variables
 
-Ok, asynchronous coding in what looks like synchronous code is nice, but how do we make use of concurrency? Asynchronous is synonymous with concurrency (doing multiple, but not always parallel, things at a time). Again, simple - use a tuple or an array:
+Assignment is just a simple form of pattern matching, which we'll discuss later. It uses the `=` character to bind a value to a variable (or variables). Unlike scripting languages, each assignment creates a new scope instead of overwriting the variables's value. We'll cover this in a little more detail when we get to functions.
 
-    t = (sleep 5), (sleep 5)
-    t
+```kopi
+x = 10
+x = x + 1
+x
+```
 
-Expressions in a tuple or an array are evaluated concurrently. That's possible because Kopi data is immutable, so you don't need to worry about things colliding with other things. They each do their thing, and (eventually) resolve a value. If you enter the code above, you'll see that "t" is a tuple of promises (they're not done sleeping). If you try to access a tuple with "t.0", for example, it will wait until that promise is resolved. Also, if you "print" a tuple, it waits for all promises to be resolved. In this case, it will wait 5 seconds (because tuple elements run concurrently) before displaying a tuple of (5, 5).
+You can do multiple assignment by pattern matching a tuple. We'll see more patterns later.
 
-### Coroutines
+```kopi
+(a, b) = (1, 2)
+(a, b)
+```
 
-Kopi also supports co-routines. In many languages, co-routines (a.k.a. lightweight/green/user threads) allow code to be executed concurrently, meaning doing different things at once. It's an illusion, since it's all done in on one CPU core, but if one co-routine waits for input for example, another could be doing other work like reading a file. In Kopi, co-routines are simply functions that return a promise immediately, but continue running. In this sense, a co-routine is nothing special, just a train that switches to a different track, all alone by itself.
+### Tuples
 
-Here's a boring little co-routine that receives a value, and returns its square (value multiplied by itself):
+Tuples, which are values in parenthesis separated by commas or newlines, allow you to group multiple values together, and can be assigned to variables or passed to functions.
 
-    square = spawn () => {
-      yield x => x * x
-    }
+```
+(1, "Two", false)
+```
 
-    print (send square 5)
+You can name tuple fields to make code easier to read and work with, and mix and match non-named and named fields.
 
-This will print '25'. Normally you'd just write a square function instead of this convoluted co-routine, but this shows a few things. When the coroutine starts, it first 'yield's and waits for a message from a 'send'. After the first 'send' is called, there's nothing else for the co-routine to do. That's no fun - let's keep it alive:
+```
+("Joe", 30)
+(name: "Joe", age: 30)
+("Joe", age: 30)
+```
 
-    square = spawn () => {
-      loop => () => {
-        yield x => x * x
-        loop ()
-      }
-      loop ()
-    }
+You can access tuple fields by index, or by name if one was provided.
 
-    print (send square 5)
-    print (send square 10)
-
-Now the co-routine recursively calls itself after squaring its message (the argument to the function passed to yield). You'll see '25' and '100' printed as the result of running this code. You can do anything between yield and loop (), such as perform calculations, read a file, or download content from the Internet. 'send' won't return until the function passed to yield has finished (resolved a promise). As you can see, coroutines allow you run code, repeatedly, in its own little world. By sending messages, you can interact with this world. In fact, it's one way to create "state" in an immutable (no re-assignment) language like Kopi. Let's take the example further:
-
-    evens = spawn () => {
-      loop => (x) => {
-        yield _ => x
-        loop (x + 2)
-      }
-      loop 0
-    }
-
-    print (send square ())
-    print (send square ())
-
-What we've done here is create a 'generator', a co-routine that doesn't receive and return values - it only returns them. The '\_' by the way is just a variable name indicating we don't care what was sent, if a value were sent. We could use 'x', or 'foo', but '\_' is commonly used for this purpose. If you notice, we now have state! On each call, we get a different value back from 'send'. So co-routines allow code to be executed concurrently, and an artifact of that is that the concept of state emerges. Fun stuff! Take a look at Erlang for similar functionality.
-
-## More examples
-
-Ok, enough with the async stuff. What are some other things that Kopi can do? Well, I'm glad you asked! Here's a few examples:
-
-This prints only even numbers. Functions have predicates/guards that can allow functions such as map to also filter:
-
-    print $ 1..5 | map n [even n] => n * n
-
-This prints 1.00, 2.00, and so on - showing method calling shorthand syntax (an astnode is a function):
-
-    print $ 1..5 | map '(toFixed 2)   _shorthand for_   map x => (x | toFixed 2)
-
-This prints (1, "a"), (2, "b"), and so on – iterating over each collection in a tuple in parallel:
-
-    print $ 1..5, "a".."z" | map (n, c) => n, c
-
-Another example of function predicates/guards:
-
-    print $ match 1 (
-      n @ n + 1 == 1 => "Zero"
-      n @ n + 1 == 2 => "One"
-      _              => "Unknown"
-    )
-
-This prints 'One', since 1 + 1 == 2. Any expression that returns a boolean value can be used as a predicate.
-
-## Language basics
-
-Now on to a more formal description of the language.
-
-### Literals
-
-    1  2  3         Number (integer, floating point coming soon)
-    "hi"  "x"       String
-    true  false     Boolean
-    1..5. "a".."b"  Range
-    1, "x", ()      Tuple
-    (x: 1, y: 2)    Record (Tuple with fields names)
-    [1, 2, 3]       Array
-    'x  '(+ 1)      ASTNode
-
-### Patterns
-
-Pattern matching and destructuring allows you to bind values to variables. You can use it to do simple assignment, or extract values from complex, recursive data.
-
-    a = 1                  Assign a value
-    a, b = 1, 2            Assign multiple values
-    a, b = b, a            Swap values
-    a, (b, c) = 1, (2, 3)  Assign recursively
-
-    a, b => a + b          Function parameters are patterns
-    1, 2 => "Five"         1, 2 is a tuple literal number pattern, useful with 'match'
-    "set", value => ...    Patterns allow you to match on some elements, while binding other
+```kopi
+("Joe", age: (20, 30).1).age
+```
 
 ### Functions
 
-A function is simply an abstraction, a delayed computation. You pass it values, and you get value(s) back. Kopi data structures are immutable, but some functions are 'impure', such as 'random', 'print', and as you saw, generators, since they can return a different value for each call.
+Kopi supports defining functions at the top level, and also supports anonymous functions, or closures that can be assigned to variables or passed to functions.
 
-    f = x => x + 1       A function that adds one to its argument
-    g = x => y => x + y  A curried function, useful for building up functionality
-    f 5                  Function application
-    g 1 2                Curried function application, same as ((g 1) 2)
-    f = (x, y) => x + y  Destructure a tuple, which looks very much like a function in JavaScript
-    f (1, 2)             Parenthesis around tuples is not required, but sometimes makes it clearer
+```kopi
+square x = x * x
+square 5
+```
+
+The same function defined as an anonymous function:
+
+```
+square = x => x * x
+```
+
+Default arguments can be provided which are applied when an empty value `()` is passed.
+
+```kopi
+square (x = 10) = x * x
+square ()
+```
+
+
+### Loops
+
+Iteration can be either done by recursion, or by using the `let` and `loop` functions. Let is a function which simply applies the empty value `()` to its argument, a function which provides default arguments. `loop` is also just a function, which lets the `let` function know you want to do another iteration.
+
+```kopi
+let (n = 0) => {
+  n < 5 ? loop (n + 1) : n
+}
+```
+
+### Methods
+
+Methods in Kopi are defined externally from types using the `extend` function, and are invoked using the `|` character. Each method invocation with the pipe operator can be on its own line.
+
+```kopi
+30 | cos | toFixed 5
+
+30
+  | cos
+  | toFixed 5
+```
+
+An alternate way to invoke a method is using an ASTree literal such as `'(toFixed 2)`, which is useful for passing to methods which take a function as an argument.
+
+```kopi
+1..3 | map '(toFixed 2)
+```
+
+### Ranges
+
+A range is a type that stores `from` and `to` values, and supports all iterable methods such as `map` and `filter`. Any type that supports the `succ` and `<=` methods can be used in a range.
+
+```kopi
+[1..3, "a".."z"] | zip
+```
+
+
+# Reference
+
+## Types
+
+There are several literal types in Kopi, each having a mirror Pattern.
+
+### Number
+
+```
+1   -2.5   3.14
+```
+
+Number methods
+
+```
+30 | sin     -0.988
+```
+
+### String
+### Boolean
+### Tuple
+### Range
+### Array
+### Dict
+### ASTree
+
+## Patterns
+## Functions
+## Streams
+
+Every iterable method such as `map` or `filter` returns a lazy stream, so no intermediate values are created. This allows you to work with large or infinite collections.
+
+When a stream inspected in the Terminal or in this Markdown, it is automatically converted to an array. If you need to convert to an array explicitely, you can use `stream | toArray`.
+
+```kopi
+1..3 | repeat | take 5
+```
+
+## User Types
+
+You can define your own types in Kopi, which look and behave just like native types.
+
+```kopi
+Point = struct (x: Number, y: Number)
+
+extend Point (
+  +: (that) => Point (this.0 + that.0, this.1 + that.1)
+)
+
+Point (1, 2) + Point (2, 3)
+```
