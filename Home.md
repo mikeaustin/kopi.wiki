@@ -4,7 +4,7 @@
 
 Kopi is a small, immutable, 100% async programming language. It supports several literal types, and has pattern matching, lazy streams, and coroutines. It is still a research project, but we'll see where it goes. The wiki pages for the previous version of Kopi are marked "Old".
 
-Visit https://mike-austin.com/react-desktop to try Kopi out in a REPL, or view the [Kopi introduction slides](https://docs.google.com/presentation/d/1vt1DKGXPLQjV1xqQk38chO53OM-OCTxwJEBC3fcPBsU/edit?usp=sharing).
+Visit https://mike-austin.com/react-desktop?app=Terminal to try Kopi out in a REPL, or view the [Kopi introduction slides](https://docs.google.com/presentation/d/1vt1DKGXPLQjV1xqQk38chO53OM-OCTxwJEBC3fcPBsU/edit?usp=sharing).
 
 ## Kopi Basics
 
